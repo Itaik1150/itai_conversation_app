@@ -33,6 +33,8 @@ scp -r itai_conversation_app pollen@<robot-address>:/tmp/itai_conversation_app
 ssh pollen@<robot-address> "/venvs/apps_venv/bin/pip install /tmp/itai_conversation_app"
 ```
 
+The images in this repository are stored with Git LFS, which comes with Git for Windows. With Git 2.45.1 the clone can end with "Clone succeeded, but checkout failed" and a message about a `post-checkout` hook: that is a known problem in that Git version, and the files are all there (`git status` shows nothing to restore).
+
 Then give it an OpenAI key. On the robot, create `~/.config/reachy_mini/itai_conversation_app/.env`:
 
 ```env
