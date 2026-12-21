@@ -2,8 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from reachy_mini_conversation_app.tools.core_tools import ToolDependencies
-from reachy_mini_conversation_app.tools.stop_emotion import StopEmotion
+from itai_conversation_app.tools.core_tools import ToolDependencies
+from itai_conversation_app.tools.stop_emotion import StopEmotion
 
 
 @pytest.mark.asyncio

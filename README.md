@@ -1,16 +1,79 @@
+# itai_conversation_app: Reachy Mini conversation app, with Hebrew through OpenAI
+
+A modified copy of Pollen Robotics' [Reachy Mini conversation app](https://github.com/pollen-robotics/reachy_mini_conversation_app), version 1.3.0. It adds one thing the original cannot do: **talk Hebrew**, by using OpenAI's Realtime voice service in place of the Hugging Face one.
+
+It installs **next to** the original app on a robot, under its own name, with its own settings and memory. Without an OpenAI key it behaves exactly like the original.
+
+Made in December 2026 by Itai Kohn (BGU) with Claude. Not affiliated with Pollen Robotics or Hugging Face.
+
+## What is different from the original
+
+| Change | Why |
+|---|---|
+| Renamed to `itai_conversation_app` (data package `itai_talk_data`, settings folder `~/.config/reachy_mini/itai_conversation_app`) | So it can be installed beside the original in the robot's shared apps environment |
+| Talks to OpenAI Realtime when `OPENAI_API_KEY` is set | The original's built-in server speaks ten languages; Hebrew is not one of them. Upstream removed its OpenAI and Gemini support in v0.9 |
+| Converts audio between the robot's 16 kHz and OpenAI's 24 kHz (`audio/resample.py`) | OpenAI accepts and returns 24 kHz only |
+| OpenAI's ten voices, and each bundled personality mapped to one of them | OpenAI rejects the original's voice names |
+| Hebrew added to the language list | |
+| A voice change reopens the conversation | OpenAI refuses to change the voice once it has spoken |
+| Asks for a spoken reply after a reply that was only a movement | With OpenAI, a turn answered with a dance or an emotion stayed silent |
+| Transcripts written by `gpt-transcribe` | It made the fewest mistakes on Hebrew of the six models tried |
+| Reply audio made 2.5 times louder, with the peaks rounded off (`audio/loudness.py`) | OpenAI's voices arrive quiet and the robot's speaker has nothing above 100% |
+| Logs when the greeting's audio arrives, how loud each reply was, and how often playback was turned down | For finding problems from the log |
+
+The full list, file by file, is in [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md).
+
+## Install on a robot
+
+The robot must be a Reachy Mini (Wireless) that is switched on and reachable from your computer.
+
+```bash
+git clone https://github.com/Itaik1150/itai_conversation_app.git
+scp -r itai_conversation_app pollen@<robot-address>:/tmp/itai_conversation_app
+ssh pollen@<robot-address> "/venvs/apps_venv/bin/pip install /tmp/itai_conversation_app"
+```
+
+Then give it an OpenAI key. On the robot, create `~/.config/reachy_mini/itai_conversation_app/.env`:
+
+```env
+OPENAI_API_KEY=sk-...
+OPENAI_REALTIME_MODEL=gpt-realtime-2.1
+REALTIME_TRANSCRIPTION_LANGUAGE=he
+```
+
+Start it from **Reachy Mini Control** (Applications tab), or with:
+
+```bash
+curl -X POST http://<robot-address>:8000/api/apps/start-app/itai_conversation_app
+```
+
+While it runs, its settings screen (personalities, voices, abilities, language) is at `http://<robot-address>:7860/`. Only one app runs on a robot at a time.
+
+## Settings this copy adds
+
+All go in the `.env` file above. See [.env.example](.env.example).
+
+| Setting | Default | What it does |
+|---|---|---|
+| `OPENAI_API_KEY` | none | With a key, the app uses OpenAI. Without one, it uses the original's Hugging Face server |
+| `OPENAI_REALTIME_MODEL` | `gpt-realtime` | The voice model. `gpt-realtime-2.1` heard Hebrew best in a small test |
+| `OPENAI_TRANSCRIPTION_MODEL` | `gpt-transcribe` | The model that writes the transcript. The voice model answers from the audio, not from this text |
+| `OPENAI_OUTPUT_GAIN` | `2.5` | How much louder to make the voice. `1.0` leaves it as it arrives |
+
+## What has and has not been checked
+
+- **Used in real Hebrew conversations on one robot** (robot software 1.15.1) in December 2026: greeting, conversation, personalities, voice changes, movements, camera, memory and web search worked.
+- **The twelve tests for the new audio code pass** (`tests/audio/test_resample.py`, `tests/audio/test_loudness.py`).
+- **The original's own test suite has not been run on this copy.** Some of its tests describe the original's voices and languages and may now fail.
+- **The Hugging Face mode has not been used** since the changes.
+- **Hebrew is not perfect.** The voice model sometimes mishears similar-sounding words, and the written transcript makes mistakes of its own, separately.
+- **The robot stops speaking when it hears someone start to talk.** That is the original's interrupting behaviour and is unchanged.
+- **OpenAI charges for use.** With the key in place, every conversation is billed to that key.
+- **In the settings screen, the Connection section does nothing while an OpenAI key is set.**
+
 ---
-title: Reachy Mini Conversation App
-emoji: 🎤
-colorFrom: red
-colorTo: blue
-sdk: static
-pinned: false
-short_description: Talk with Reachy Mini!
-suggested_storage: large
-tags:
- - reachy_mini
- - reachy_mini_python_app
----
+
+*Everything below is the original app's documentation. Where it says the app needs no API key or uses the Hugging Face server, that describes this copy only when no OpenAI key is set. Module paths have been renamed to `itai_conversation_app`.*
 
 # Reachy Mini conversation app
 

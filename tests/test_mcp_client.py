@@ -7,7 +7,7 @@ pytest.importorskip("mcp_types")
 
 from mcp_types import Tool, TextContent, CallToolResult, ListToolsResult
 
-from reachy_mini_conversation_app.mcp_client import (
+from itai_conversation_app.mcp_client import (
     RemoteToolSpec,
     RemoteMcpToolClient,
     RemoteMcpServerConfig,

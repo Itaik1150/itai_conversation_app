@@ -31,7 +31,7 @@ TMP_DIR = OUTPUT_DIR / "tmp"
 DEFAULT_REPO = (
     os.environ.get("RELEASE_NOTES_REPO")
     or os.environ.get("GITHUB_REPOSITORY")
-    or "pollen-robotics/reachy_mini_conversation_app"
+    or "pollen-robotics/itai_conversation_app"
 )
 HEAD_REF = os.environ.get("RELEASE_NOTES_HEAD", "main")
 

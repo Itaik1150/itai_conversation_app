@@ -11,15 +11,15 @@ from unittest.mock import AsyncMock, MagicMock, call
 import numpy as np
 import pytest
 
-import reachy_mini_conversation_app.conversation_handler as conv_mod
-import reachy_mini_conversation_app.huggingface_realtime as hf_mod
-from reachy_mini_conversation_app.config import config, get_default_voice, refresh_runtime_config_from_env
-from reachy_mini_conversation_app.streaming import AdditionalOutputs
-from reachy_mini_conversation_app.profile_voices import write_profile_voice_override
-from reachy_mini_conversation_app.tools.core_tools import ToolDependencies
-from reachy_mini_conversation_app.conversation_handler import VADStatus
-from reachy_mini_conversation_app.huggingface_realtime import HuggingFaceRealtimeHandler
-from reachy_mini_conversation_app.tools.background_tool_manager import ToolState, ToolNotification
+import itai_conversation_app.conversation_handler as conv_mod
+import itai_conversation_app.huggingface_realtime as hf_mod
+from itai_conversation_app.config import config, get_default_voice, refresh_runtime_config_from_env
+from itai_conversation_app.streaming import AdditionalOutputs
+from itai_conversation_app.profile_voices import write_profile_voice_override
+from itai_conversation_app.tools.core_tools import ToolDependencies
+from itai_conversation_app.conversation_handler import VADStatus
+from itai_conversation_app.huggingface_realtime import HuggingFaceRealtimeHandler
+from itai_conversation_app.tools.background_tool_manager import ToolState, ToolNotification
 
 
 @pytest.fixture(autouse=True)
